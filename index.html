@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HydroSmart - ระบบจัดการฟาร์มผักอัจฉริยะ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="sprout"></i>
+                <span>HydroSmart</span>
+            </div>
+            <nav>
+                <button class="nav-item active" data-view="dashboard">
+                    <i data-lucide="layout-dashboard"></i> แดชบอร์ด
+                </button>
+                <div class="nav-label">ฟาร์มทั้งหมด</div>
+                <div id="farm-nav-list">
+                    <!-- Farm items will be injected here -->
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="pulse green"></span> ระบบทำงานปกติ
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <header>
+                <div class="header-left">
+                    <h1 id="view-title">ภาพรวมฟาร์ม</h1>
+                    <p id="view-subtitle">ติดตามและควบคุมระบบปลูกผักไฮโดรโปนิกส์ของคุณ</p>
+                </div>
+                <div class="header-right">
+                    <div class="time-display" id="current-time">00:00:00</div>
+                    <div class="weather">
+                        <i data-lucide="sun"></i> 32°C
+                    </div>
+                </div>
+            </header>
+
+            <div id="main-view-container">
+                <!-- Dashboard or Farm Detail View will be injected here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Templates -->
+    <template id="dashboard-template">
+        <div class="dashboard-grid" id="dashboard-grid">
+            <!-- Farm cards will be injected here -->
+        </div>
+    </template>
+
+    <template id="farm-detail-template">
+        <div class="farm-detail">
+            <div class="stats-row">
+                <div class="stat-card" data-sensor="moisture">
+                    <div class="stat-icon"><i data-lucide="droplets"></i></div>
+                    <div class="stat-info">
+                        <label>ความชื้น</label>
+                        <span class="value">-- %</span>
+                    </div>
+                </div>
+                <div class="stat-card" data-sensor="oxygen">
+                    <div class="stat-icon"><i data-lucide="wind"></i></div>
+                    <div class="stat-info">
+                        <label>ออกซิเจน (DO)</label>
+                        <span class="value">-- mg/L</span>
+                    </div>
+                </div>
+                <div class="stat-card" data-sensor="ph">
+                    <div class="stat-icon"><i data-lucide="test-tube"></i></div>
+                    <div class="stat-info">
+                        <label>ค่า pH</label>
+                        <span class="value">--</span>
+                    </div>
+                </div>
+                <div class="stat-card" data-sensor="nutrients">
+                    <div class="stat-icon"><i data-lucide="flask-conical"></i></div>
+                    <div class="stat-info">
+                        <label>สารอาหาร</label>
+                        <span class="value">-- %</span>
+                    </div>
+                </div>
+                <div class="stat-card" data-sensor="light">
+                    <div class="stat-icon"><i data-lucide="sun"></i></div>
+                    <div class="stat-info">
+                        <label>ความเข้มแสง</label>
+                        <span class="value">-- lm</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-layout">
+                <div class="plants-grid-container">
+                    <h3>สถานะต้นผัก (20 ต้น)</h3>
+                    <div class="plants-grid" id="plants-grid">
+                        <!-- 20 plants will be injected here -->
+                    </div>
+                </div>
+
+                <div class="controls-panel">
+                    <h3>ควบคุมระบบ</h3>
+                    <div class="control-group">
+                        <div class="control-item">
+                            <div class="control-label">
+                                <i data-lucide="power"></i> ระบบอัตโนมัติ (สารอาหาร)
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="auto-nutrients-toggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="control-item">
+                            <div class="control-label">
+                                <i data-lucide="waves"></i> วาล์วน้ำ
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="water-valve-toggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="manual-controls">
+                        <div class="m-control">
+                            <label>ปรับความชื้น (%)</label>
+                            <input type="range" id="moisture-slider" min="0" max="100" step="1">
+                        </div>
+                        <div class="m-control">
+                            <label>ปรับออกซิเจน (mg/L)</label>
+                            <input type="range" id="oxygen-slider" min="0" max="15" step="0.1">
+                        </div>
+                        <div class="m-control">
+                            <label>ปรับค่า pH</label>
+                            <input type="range" id="ph-slider" min="0" max="14" step="0.1">
+                        </div>
+                        <div class="m-control">
+                            <label>ปรับสารอาหาร (%)</label>
+                            <input type="range" id="nutrient-slider" min="0" max="100" step="1">
+                        </div>
+                        <div class="m-control">
+                            <label>ปรับค่าแสง (lm)</label>
+                            <input type="range" id="light-slider" min="0" max="10000" step="10">
+                        </div>
+                    </div>
+
+                    <div class="automation-log">
+                        <h4>ประวัติระบบ</h4>
+                        <ul id="automation-log-list">
+                            <li>รอรับข้อมูล...</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script type="module" src="./main.js"></script>
+    <script>
+        // Init lucide icons
+        setTimeout(() => lucide.createIcons(), 100);
+    </script>
+</body>
+</html>
